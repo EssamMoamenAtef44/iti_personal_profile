@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} - Personal Profile</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="name">{{ name }}</h1>
+        </header>
+        
+        <main class="main-content">
+            <section class="bio-section">
+                <h2>About Me</h2>
+                <p class="bio">{{ bio }}</p>
+            </section>
+            
+            <section class="skills-section">
+                <h2>Skills</h2>
+                <div class="skills-list">
+                    {% for skill in skills %}
+                        <div class="skill-item">{{ skill }}</div>
+                    {% endfor %}
+                </div>
+            </section>
+            
+            <section class="contact-section">
+                <button class="hello-btn" onclick="sayHello()">Say Hello</button>
+            </section>
+        </main>
+        
+        <footer class="footer">
+            <p>&copy; 2024 {{ name }}. All rights reserved.</p>
+        </footer>
+    </div>
+    
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
